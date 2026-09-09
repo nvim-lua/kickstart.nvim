@@ -42,10 +42,11 @@ return {
 			},
 			{
 				"zbirenbaum/copilot-cmp",
-				enabled = true,
+				-- follows copilot.lua, which is disabled in plugins/copilot.lua.
+				-- flip both back on together, or the `copilot` cmp source is inert.
+				enabled = false,
 				dependencies = { "copilot.lua" },
 				event = { "InsertEnter", "LspAttach" },
-				fix_pairs = true,
 				config = function()
 					-- require("copilot_cmp").setup()
 					-- attach cmp source whenever copilot attaches
@@ -206,37 +207,6 @@ return {
 				},
 				sources = {
 					{
-						name = "copilot",
-						-- keyword_length = 0,
-						group_index = 2,
-						max_item_count = 3,
-						trigger_characters = {
-							{
-								".",
-								":",
-								"(",
-								"'",
-								'"',
-								"[",
-								",",
-								"#",
-								"*",
-								"@",
-								"|",
-								"=",
-								"-",
-								"{",
-								"/",
-								"\\",
-								"+",
-								"?",
-								" ",
-								-- "\t",
-								-- "\n",
-							},
-						},
-					},
-					{
 						name = "nvim_lsp",
 						entry_filter = function(entry, ctx)
 							local kind = require("cmp.types.lsp").CompletionItemKind
@@ -251,19 +221,15 @@ return {
 						end,
 					},
 
-					{ name = "path" },
+					{ name = "async_path" },
 					{ name = "luasnip" },
 					{ name = "nvim_lua" },
 					{ name = "buffer" },
 					-- { name = "calc" },
 					-- { name = "emoji" },
-					{ name = "treesitter" },
 					-- { name = "crates" },
 					-- { name = "tmux" },
 					-- { name = "minuet" },
-					{
-						name = "codeium"
-					}
 				},
 				mapping = {
 					['<Tab>'] = cmp_action.luasnip_supertab(),

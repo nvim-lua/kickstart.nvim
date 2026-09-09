@@ -1,20 +1,24 @@
 return {
 	"folke/trouble.nvim",
-	cmd = { "TroubleToggle", "Trouble" },
-	opts = { use_diagnostic_signs = true },
+	cmd = "Trouble",
 	lazy = true,
 	dependencies = {
 		"nvim-tree/nvim-web-devicons",
 	},
-	config = function()
-		require("trouble").setup {
-			-- "workspace_diagnostics", "document_diagnostics", "quickfix", "lsp_references", "loclist"
-			mode = "workspace_diagnostics",
-			position = "bottom", -- position of the list can be: bottom, top, left, right
-			height = 15,
-			padding = false,
-			auto_jump = {},
-			use_diagnostic_signs = true,
-		}
-	end
+	-- trouble v3: `modes` replaces the old flat `mode`, window geometry moved
+	-- under `win`, and `use_diagnostic_signs` is gone (v3 reuses the signs from
+	-- `vim.diagnostic.config` directly).
+	opts = {
+		auto_jump = false,
+		win = {
+			position = "bottom",
+			size = { height = 15 },
+		},
+		modes = {
+			diagnostics = {
+				mode = "diagnostics",
+				filter = {},
+			},
+		},
+	},
 }

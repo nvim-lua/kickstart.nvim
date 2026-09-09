@@ -37,7 +37,8 @@ return {
 			end
 
 			-- `incremental_selection` was dropped in the nvim-treesitter rewrite.
-			-- Minimal replacement: <leader>vv starts, + grows, _ shrinks.
+			-- Minimal replacement: gnn starts, + grows, _ shrinks.
+			-- (gnn, not <leader>vv -- that would shadow <leader>v go-to-definition.)
 			local sel_stack = {}
 			local function sel_set(node)
 				local sr, sc, er, ec = node:range()
@@ -46,7 +47,7 @@ return {
 				vim.cmd("normal! gv")
 			end
 
-			vim.keymap.set("n", "<leader>vv", function()
+			vim.keymap.set("n", "gnn", function()
 				local node = vim.treesitter.get_node()
 				if not node then
 					return

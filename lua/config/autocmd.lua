@@ -19,19 +19,18 @@ api.nvim_create_autocmd("BufEnter", { command = [[set formatoptions-=cro]] })
 api.nvim_create_autocmd("Filetype", {
   pattern = "mail",
   callback = function()
-    vim.opt.textwidth = 0
-    vim.opt.wrapmargin = 0
-    vim.opt.wrap = true
-    vim.opt.linebreak = true
-    vim.opt.columns = 80
-    vim.opt.colorcolumn = "80"
+    vim.opt_local.textwidth = 0
+    vim.opt_local.wrapmargin = 0
+    vim.opt_local.wrap = true
+    vim.opt_local.linebreak = true
+    vim.opt_local.colorcolumn = "80"
   end,
 })
 
 -- Highlight on yank
 api.nvim_create_autocmd("TextYankPost", {
   callback = function()
-    vim.highlight.on_yank()
+    vim.hl.on_yank()
   end,
 })
 
@@ -68,8 +67,8 @@ api.nvim_create_autocmd(
   {
     pattern = { "*.txt", "*.md", "*.tex" },
     callback = function()
-      vim.opt.spell = false
-      vim.opt.spelllang = "en,de"
+      vim.opt_local.spell = false
+      vim.opt_local.spelllang = "en,de"
     end,
   }
 )
@@ -77,7 +76,7 @@ api.nvim_create_autocmd(
 -- Use LspAttach autocommand to only map the following keys
 -- after the language server attaches to the current buffer
 api.nvim_create_autocmd('LspAttach', {
-  callback = function(ev, _, result)
+  callback = function(ev)
     local client = vim.lsp.get_client_by_id(ev.data.client_id);
     if client == nil then return; end
     if client:supports_method("textDocument/completion") then

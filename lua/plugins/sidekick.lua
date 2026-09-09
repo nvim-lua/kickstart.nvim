@@ -51,7 +51,8 @@ return {
 			desc = "Send This",
 		},
 		{
-			"<leader>cf",
+			-- <leader>cf would shadow <leader>cfn / <leader>cfp (copy file name/path)
+			"<leader>cF",
 			function() require("sidekick.cli").send({ msg = "{file}" }) end,
 			desc = "Send File",
 		},

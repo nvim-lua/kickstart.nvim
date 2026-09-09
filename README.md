@@ -112,6 +112,9 @@ Formatter: `prettier` via `conform.nvim`.
 | `<leader>v` | VSplit + go to definition |
 | `<leader>qf` | Code action |
 | `<leader>cfn` / `<leader>cfp` | Copy filename / filepath |
+| `<leader>cF` | Sidekick: send file to CLI |
+| `gnn` | Start treesitter incremental selection |
+| `+` / `_` (visual) | Grow / shrink treesitter selection |
 | `gd` / `gD` | Go to definition / declaration |
 | `gr` | References (Telescope) |
 | `gi` | Implementations (Telescope) |
