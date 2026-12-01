@@ -1,11 +1,14 @@
 return {
 	{
 		'folke/todo-comments.nvim',
+		event = { 'BufReadPost', 'BufNewFile' },
+		cmd = { 'TodoTrouble', 'TodoTelescope', 'TodoQuickFix', 'TodoLocList' },
 		dependencies = { 'nvim-lua/plenary.nvim' },
 		opts = {},
 	},
 	{
 		"echasnovski/mini.comment",
+		event = { 'BufReadPost', 'BufNewFile' },
 		dependencies = {
 			"JoosepAlviste/nvim-ts-context-commentstring"
 		},

@@ -30,7 +30,6 @@ return {
 			["yaml"] = { "prettier", stop_after_first = true },
 			-- ["lua"] = { "lua_ls" },
 		},
-		log_level = vim.log.levels.DEBUG,
 		formatters = {
 			prettier = {
 				-- `root_has_file` was renamed to `root_file`. It returns a (self, ctx)
@@ -61,7 +60,6 @@ return {
 		-- 	end,
 		-- },
 		format_after_save = function(bufnr)
-			-- keep eslint-lsp version is 4.8.0 because in 4.10.0 diagnostic cant show eslint message with nvim version < 0.10
 			local eslint_client = vim.lsp.get_clients({ bufnr = bufnr, name = 'eslint' })[1]
 			-- local biome_lsp = vim.lsp.get_clients({
 			-- 	bufnr = bufnr,

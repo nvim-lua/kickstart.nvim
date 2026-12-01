@@ -6,7 +6,6 @@ return {
     filesize = 1,      -- MiB, rounded to nearest MiB
     pattern = { '*' }, -- autocmd pattern, or a function returning true for "big"
     features = {
-      'indent_blankline',
       'illuminate',
       'lsp',
       'treesitter',

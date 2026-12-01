@@ -67,7 +67,6 @@ return {
 			'export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" && nvm use 20.8.1 && npm i && npm run compile vsDebugServerBundle && rm -rf out && mv -f dist out', -- fix node version
 		},
 		"nvim-telescope/telescope-dap.nvim",
-		"folke/neodev.nvim",
 		{
 			'mxsdev/nvim-dap-vscode-js',
 			opts = {

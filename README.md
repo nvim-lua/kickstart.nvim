@@ -19,7 +19,7 @@ Personal Neovim configuration built on [kickstart.nvim](https://github.com/nvim-
 │   │       └── non_leader.lua        # Non-leader key groups
 │   ├── plugins/                      # One file per plugin
 │   │   ├── lsp-zero.lua              # LSP (mason + lspconfig + lsp-zero)
-│   │   ├── nvim-cmp.lua              # Completion
+│   │   ├── nvim-cmp.lua              # Completion (+ LuaSnip, autopairs)
 │   │   ├── nvim-treesitter.lua       # Syntax / highlighting
 │   │   ├── telescope.lua             # Fuzzy finder
 │   │   ├── neo-tree.lua              # File explorer
@@ -46,7 +46,6 @@ Personal Neovim configuration built on [kickstart.nvim](https://github.com/nvim-
 │   │   ├── colorschemes.lua          # Theme plugins
 │   │   ├── transparent.lua           # Transparency support
 │   │   ├── indent-blankline.lua      # Indent guides
-│   │   ├── nvim-autopairs.lua        # Auto brackets
 │   │   ├── nvim-surround.lua         # Surround motions
 │   │   ├── comments.lua              # Comment toggling
 │   │   ├── which-key.lua             # Keymap hints
@@ -61,6 +60,7 @@ Personal Neovim configuration built on [kickstart.nvim](https://github.com/nvim-
 │   │   ├── smear-cursor.lua          # Animated cursor trail
 │   │   ├── pets.lua                  # Desktop pets (u3ih/pets.nvim)
 │   │   ├── bigfile.lua               # Big-file performance guard
+│   │   ├── lazydev.lua               # Lua LSP types for Neovim config (replaces neodev)
 │   │   ├── nvim-leetcode.lua         # LeetCode in Neovim
 │   │   ├── exercism.lua              # Exercism integration
 │   │   └── ...
@@ -118,6 +118,9 @@ Formatter: `prettier` via `conform.nvim`.
 | `<leader>P` | Pets: `n` new, `c` pick, `l` list, `k` release, `K` release all, `p` pause, `h` hide, `s` sleep |
 | `gnn` | Start treesitter incremental selection |
 | `+` / `_` (visual) | Grow / shrink treesitter selection |
+| `aa` / `ia` | Around / inside parameter (text object) |
+| `]C` / `[C` | Next / prev class |
+| `]c` / `[c` | Next / prev git hunk |
 | `gd` / `gD` | Go to definition / declaration |
 | `gr` | References (Telescope) |
 | `gi` | Implementations (Telescope) |

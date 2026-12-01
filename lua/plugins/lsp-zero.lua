@@ -1,7 +1,7 @@
 local function dedupe_ts(client, bufnr)
 	for _, c in ipairs(vim.lsp.get_clients { bufnr = bufnr }) do
 		if c.name == client.name and c.id ~= client.id then
-			client.stop() -- kill the newer duplicate
+			client:stop() -- kill the newer duplicate
 			return
 		end
 	end
@@ -20,6 +20,7 @@ return {
 	},
 	{
 		'mason-org/mason.nvim',
+		cmd = 'Mason',
 		config = true,
 	},
 
@@ -29,6 +30,8 @@ return {
 		cmd = 'LspInfo',
 		event = { 'BufReadPre', 'BufNewFile' },
 		dependencies = {
+			-- mason is lazy; load it first so its bin dir is on PATH before servers start
+			{ 'mason-org/mason.nvim' },
 			{ 'hrsh7th/cmp-nvim-lsp' },
 			{ 'mason-org/mason-lspconfig.nvim' },
 			{ 'b0o/schemastore.nvim' },
@@ -82,7 +85,7 @@ return {
 				ensure_installed = {
 					'ts_ls',
 					-- "solidity_ls_nomicfoundation",
-					'eslint@4.8.0',
+					'eslint',
 					'lua_ls',
 					'jsonls',
 					'cssls',
@@ -99,8 +102,8 @@ return {
 						diagnostics = {
 							globals = { "vim", "custom_nvim" },
 						},
+						-- library paths come from lazydev.nvim, only for the modules a file requires
 						workspace = {
-							library = vim.api.nvim_get_runtime_file("", true),
 							checkThirdParty = false,
 							hint = { enable = true },
 							telemetry = { enable = false },
@@ -206,7 +209,7 @@ return {
 						[vim.diagnostic.severity.WARN] = 'WarningMsg',
 					},
 				},
-				update_in_insert = true,
+				update_in_insert = false,
 				severity_sort    = true,
 				float            = {
 					source = true,

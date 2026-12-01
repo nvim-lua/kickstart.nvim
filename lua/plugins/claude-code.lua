@@ -1,6 +1,13 @@
 return {
 	"greggh/claude-code.nvim",
 	enabled = true,
+	cmd = { "ClaudeCode", "ClaudeCodeContinue", "ClaudeCodeResume", "ClaudeCodeVerbose" },
+	-- stubs only: setup() below replaces them with the plugin's own mappings on load
+	keys = {
+		{ "<C-,>",      "<cmd>ClaudeCode<cr>",         mode = { "n", "t" }, desc = "Claude Code" },
+		{ "<leader>cC", "<cmd>ClaudeCodeContinue<cr>", desc = "Claude Code (continue)" },
+		{ "<leader>cV", "<cmd>ClaudeCodeVerbose<cr>",  desc = "Claude Code (verbose)" },
+	},
 	dependencies = {
 		"nvim-lua/plenary.nvim", -- Required for git operations
 	},

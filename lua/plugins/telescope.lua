@@ -51,7 +51,8 @@ return {
 					previewer = false,
 					hidden = true,
 					prompt_prefix = "   ",
-					file_ignore_patterns = { "%.git/.", "^node_modules/", "package-lock.json", "build", "dist", "yarn.lock" },
+					-- Lua patterns, matched anywhere in the path: anchor dirs so `rebuild.ts` / `distance.go` stay visible
+					file_ignore_patterns = { "%.git/.", "^node_modules/", "package%-lock%.json$", "^build/", "/build/", "^dist/", "/dist/", "yarn%.lock$" },
 					initial_mode = "insert",
 					select_strategy = "reset",
 					sorting_strategy = "ascending",

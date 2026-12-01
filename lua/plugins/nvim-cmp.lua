@@ -20,6 +20,7 @@ return {
 				"windwp/nvim-autopairs",
 				opts = {
 					fast_wrap = {},
+					enable_check_bracket_line = true,
 					disable_filetype = { "TelescopePrompt", "vim" },
 				},
 				config = function(_, opts)
@@ -206,6 +207,8 @@ return {
 					}),
 				},
 				sources = {
+					-- group_index 0: lazydev results replace lua_ls ones for require() paths
+					{ name = "lazydev", group_index = 0 },
 					{
 						name = "nvim_lsp",
 						entry_filter = function(entry, ctx)
@@ -235,8 +238,8 @@ return {
 					['<Tab>'] = cmp_action.luasnip_supertab(),
 					['<S-Tab>'] = cmp_action.luasnip_shift_supertab(),
 					["<C-Space>"] = cmp_mapping.complete(),
-					['<C-d>'] = cmp.mapping.scroll_docs(-4),
-					['<C-u>'] = cmp.mapping.scroll_docs(4),
+					['<C-d>'] = cmp.mapping.scroll_docs(4),
+					['<C-u>'] = cmp.mapping.scroll_docs(-4),
 					['<C-e>'] = cmp.mapping.abort(),
 					['<CR>'] = cmp.mapping.confirm({ select = false }), -- Accept currently selected item. Set `select` to `false` to only confirm explicitly selected items.
 				}
