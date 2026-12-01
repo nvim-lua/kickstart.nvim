@@ -3,6 +3,7 @@
 return {
 	"sphamba/smear-cursor.nvim",
 	event = "VeryLazy",
+	enabled = false,
 	opts = {
 		-- default true, but the trail fights nvim-cmp's popup redraws in insert mode
 		smear_insert_mode = false,
