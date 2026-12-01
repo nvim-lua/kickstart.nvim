@@ -59,6 +59,7 @@ Personal Neovim configuration built on [kickstart.nvim](https://github.com/nvim-
 │   │   ├── codesnap.lua              # Code screenshot
 │   │   ├── precognition.lua          # Motion hints
 │   │   ├── smear-cursor.lua          # Animated cursor trail
+│   │   ├── pets.lua                  # Desktop pets (u3ih/pets.nvim)
 │   │   ├── bigfile.lua               # Big-file performance guard
 │   │   ├── nvim-leetcode.lua         # LeetCode in Neovim
 │   │   ├── exercism.lua              # Exercism integration
@@ -114,6 +115,7 @@ Formatter: `prettier` via `conform.nvim`.
 | `<leader>qf` | Code action |
 | `<leader>cfn` / `<leader>cfp` | Copy filename / filepath |
 | `<leader>cF` | Sidekick: send file to CLI |
+| `<leader>P` | Pets: `n` new, `c` pick, `l` list, `k` release, `K` release all, `p` pause, `h` hide, `s` sleep |
 | `gnn` | Start treesitter incremental selection |
 | `+` / `_` (visual) | Grow / shrink treesitter selection |
 | `gd` / `gD` | Go to definition / declaration |

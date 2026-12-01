@@ -30,6 +30,8 @@ return {
 	{ "<leader>Tp",  "<cmd>lua require('todo-comments').jump_prev()<cr>",                          desc = "Previous todo comment" },
 	{ "<leader>Tt",  "<cmd>TodoTrouble<cr>",                                                       desc = "Todo (Trouble)" },
 
+	{ "<leader>P",   group = "Pets" },
+
 	{ "<leader>u",   group = "UI" },
 	{ "<leader>U",   ":UndotreeToggle<CR>",                                                        desc = "Toggle UndoTree" },
 	{ "<leader>ub",  "<cmd>lua require('utils.lsp-utils').change_background()<CR>",                desc = "Toggle Background" },
