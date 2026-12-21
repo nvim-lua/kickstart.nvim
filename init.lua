@@ -181,10 +181,6 @@ do
   -- [[ Basic Keymaps ]]
   --  See `:help vim.keymap.set()`
 
-  -- Clear highlights on search when pressing <Esc> in normal mode
-  --  See `:help hlsearch`
-  vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
-
   -- Diagnostic Config & Keymaps
   --  See `:help vim.diagnostic.Opts`
   vim.diagnostic.config {
@@ -239,6 +235,18 @@ do
   -- vim.keymap.set("n", "<C-S-l>", "<C-w>L", { desc = "Move window to the right" })
   -- vim.keymap.set("n", "<C-S-j>", "<C-w>J", { desc = "Move window to the lower" })
   -- vim.keymap.set("n", "<C-S-k>", "<C-w>K", { desc = "Move window to the upper" })
+
+  -- Since we are using CTRL-L for window navigation, add default CTRL-L functionality to CTRL-C
+  -- See `:help CTRL-L-default`
+  vim.keymap.set(
+    'n',
+    '<C-c>',
+    '<Cmd>nohlsearch'
+      .. '<Bar>diffupdate'
+      .. '<Bar>call nvim_buf_clear_namespace(0, nvim_create_namespace("nvim.multicursor"), 0, -1)'
+      .. '<Bar>normal! <C-L><C-c><CR>',
+    { desc = 'Clear pending command and search highlighting, update diffs, remove multicursors' }
+  )
 
   -- [[ Basic Autocommands ]]
   --  See `:help lua-guide-autocommands`
