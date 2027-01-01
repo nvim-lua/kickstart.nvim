@@ -455,13 +455,17 @@ do
   --
   -- Examples:
   --  - va)  - [V]isually select [A]round [)]paren
-  --  - yiiq - [Y]ank [I]nside [I]+1 [Q]uote
+  --  - yiNq - [Y]ank [I]nside [N]ext [Q]uote
   --  - ci'  - [C]hange [I]nside [']quote
   require('mini.ai').setup {
-    -- NOTE: Avoid conflicts with the built-in incremental selection mappings on Neovim>=0.12 (see `:help treesitter-incremental-selection`)
+    -- NOTE: Avoids conflicts with Neovim built-in mappings (see `:help treesitter-incremental-selection`, `:help al` and `:help il`)
+    -- For a more ergonomic mini.ai experience, consider remapping the Neovim mappings instead (see
+    -- `:help MiniAi-default-an-in` and `:help MiniAi-default-al-il`)
     mappings = {
-      around_next = 'aa',
-      inside_next = 'ii',
+      around_next = 'aN',
+      inside_next = 'iN',
+      around_last = 'aL',
+      inside_last = 'iL',
     },
     n_lines = 500,
   }
