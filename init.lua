@@ -236,8 +236,9 @@ do
   -- vim.keymap.set("n", "<C-S-j>", "<C-w>J", { desc = "Move window to the lower" })
   -- vim.keymap.set("n", "<C-S-k>", "<C-w>K", { desc = "Move window to the upper" })
 
-  -- Since we are using CTRL-L for window navigation, add default CTRL-L functionality to <Esc>
-  -- See `:help CTRL-L-default`
+  -- Clear multicursors (since we are using CTRL-L for window navigation)
+  -- and highlights on search when pressing <Esc> in normal mode
+  --  See `:help hlsearch` and `:help CTRL-L-default`
   vim.keymap.set(
     'n',
     '<Esc>',
